@@ -106,7 +106,8 @@ function scaleOneFormula(formula, total = 1000){
     let quantity;
     for (let i = 0; i < quantities.length; i++) {
         quantity = multiplier * toNumber(percents[i])
-        quantities[i].innerHTML = quantity.toFixed(3);
+        quantities[i].dataset.grams = quantity; // unrounded, for totals
+        quantities[i].innerHTML = quantity.toFixed(quantity < 10 ? 1 : 0) + ' g';
     }
 }
 
@@ -135,7 +136,7 @@ function scaleIngredients(total = 1000){
     let final_quantities_2 = [];
     for (let i = 0; i < final_ingredients.length; i++){
         final_ingredients_2.push(final_ingredients[i].innerText.toLowerCase().trim())
-        final_quantities_2.push(final_quantities[i].innerText)
+        final_quantities_2.push(final_quantities[i].dataset.grams)
     }
     // Now, the plan is to cycle through the component names, find them in the final dough,
     // and pick out the quantity. 
@@ -153,8 +154,43 @@ function scaleIngredients(total = 1000){
     for (let i = 0; i < newcomponents.length; i++){
         scaleOneFormula(newcomponents[i], quantity_scales[i])
     }
+    showTotals(components, component_names);
 }
 
 function liveScaleRecipe(event){
     scaleIngredients(this.value)
+}
+
+// Overall flour and hydration, including what is inside each preferment.
+// Assumes any "starter" is half flour, half water.
+function doughTotals(rows, componentNames){
+    let flour = 0, water = 0;
+    for (const [name, grams] of rows){
+        const n = name.toLowerCase().trim();
+        if (componentNames.includes(n)) continue; // already counted in its own table
+        if (n.includes('starter')) { flour += grams / 2; water += grams / 2; }
+        else if (n.includes('flour')) flour += grams;
+        else if (n.startsWith('water')) water += grams;
+    }
+    return { flour, water };
+}
+
+function showTotals(components, componentNames){
+    const rows = [];
+    components.forEach(c => {
+        const names = c.querySelectorAll('td[itemprop=recipeIngredient]');
+        const grams = c.querySelectorAll('td[itemprop=formulaQuantity]');
+        names.forEach((td, i) => rows.push([td.textContent, +grams[i].dataset.grams]));
+    });
+    const { flour, water } = doughTotals(rows, componentNames);
+    let box = document.getElementById('doughTotals');
+    if (!box) {
+        box = document.createElement('p');
+        box.id = 'doughTotals';
+        box.className = 'center';
+        components[components.length - 1].after(box);
+    }
+    box.textContent = flour
+        ? `Total flour: ${flour.toFixed(0)} g · Overall hydration: ${(water / flour * 100).toFixed(1)}%`
+        : '';
 }

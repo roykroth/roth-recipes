@@ -2,45 +2,70 @@
 layout: default
 ---
 
-<form method="POST" data-netlify="true">
+<form name="recipe-url" method="POST" data-netlify="true" netlify-honeypot="website">
+    <h2>Import From A Website</h2>
+    <input type="hidden" name="form-name" value="recipe-url">
+    <p hidden><input name="website"></p>
+
+    <label for="url">Recipe Link</label>
+    <input type="url" id="url" name="url" required placeholder="https://...">
+
+    <label for="from">Your Name</label>
+    <input type="text" id="from" name="submitter">
+
+    <label for="code1">Family Code</label>
+    <input type="text" id="code1" name="familycode" required>
+
+    <button type="submit">Import</button>
+</form>
+
+<form name="recipe" method="POST" data-netlify="true" netlify-honeypot="website" enctype="multipart/form-data">
+    <input type="hidden" name="form-name" value="recipe">
+    <p hidden><input name="website"></p>
     <h2>Submit A Recipe</h2>
 
     <label for="title">Title</label>
-    <input type="text" id="title" name="recipe_table" , placeholder="My Awesome Recipe">
+    <input type="text" id="title" name="title" required , placeholder="My Awesome Recipe">
 
     <label for="description">Description</label>
-    <textarea id="description" name="recipe_description" ,
+    <textarea id="description" name="description" ,
         placeholder="Short description of recipe or why you love it."></textarea>
 
     <label for="image">Image</label>
-    <input type="file" id="image" name="recipe_image">
+    <input type="file" id="image" name="image" accept="image/jpeg,image/png">
 
     <!-- Credit for the image if you don't own it -->
     <label for="title">Image Credit</label>
-    <input type="text" id="credit" name="image_credit" , placeholder="Where you got it if it isn't yours">
+    <input type="text" id="credit" name="imagecredit" , placeholder="Where you got it if it isn't yours">
 
     <label for="title">Cook Time</label>
-    <input type="text" id="cooktime" name="cook_time" , placeholder="1 Hour">
+    <input type="text" id="cooktime" name="cooktime" , placeholder="1 Hour">
 
     <label for="title">Active Time</label>
-    <input type="text" id="activetime" name="active_time" , placeholder="1 Hour">
+    <input type="text" id="activetime" name="activetime" , placeholder="1 Hour">
 
     <label for="title">Yield</label>
-    <input type="text" id="yield" name="recipe_yield" , placeholder="4 Servings">
+    <input type="text" id="yield" name="yield" , placeholder="4 Servings">
 
     <label for="ingredients">Ingredients</label>
-    <textarea id="ingredients" name="recipe_ingredients" ,
+    <textarea id="ingredients" name="ingredients" ,
         placeholder="2 cups diced onion
 1 cup diced carrots
 1 cup diced celery
 1 Tbsp oil"></textarea>
 
     <label for="directions">Directions</label>
-    <textarea id="directions" name="recipe_directions" ,
+    <textarea id="directions" name="directions" ,
         placeholder="Preheat pan over medium heat
 Add oil and give it a moment to heat
 Add vegetables and saute
 Etc..."></textarea>
+
+    <label for="submitter">Your Name</label>
+    <input type="text" id="submitter" name="submitter">
+
+    <label for="code2">Family Code</label>
+    <input type="text" id="code2" name="familycode" required>
 
     <button type="submit">Submit</button>
 </form>

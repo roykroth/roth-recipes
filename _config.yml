@@ -19,4 +19,4 @@ collections:
 plugins:
   - jemoji
 
-exclude: ['Gemfile', 'Gemfile.lock', 'Rakefile', 'README.md']
+exclude: ['Gemfile', 'Gemfile.lock', 'Rakefile', 'README.md', 'netlify', 'netlify.toml']
