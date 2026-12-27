@@ -1,6 +1,11 @@
 source "https://rubygems.org"
 
-gem "github-pages", ">= 232", group: :jekyll_plugins
-gem 'jekyll-compose', group: [:jekyll_plugins]
-gem 'jemoji'
-gem "commonmarker"
+gem "jekyll", "~> 4.4"
+gem "jemoji", group: :jekyll_plugins
+gem "jekyll-compose", group: :jekyll_plugins
+
+# No longer built into newer Ruby
+gem "bigdecimal"
+gem "logger"
+gem "csv"
+gem "base64"
